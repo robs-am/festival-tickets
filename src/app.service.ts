@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { TicketmasterClient } from './ticketmaster/ticketmaster.client.js';
 
 @Injectable()
 export class AppService {
-  constructor(private readonly config: ConfigService) {}
+  constructor(private readonly client: TicketmasterClient) {}
 
-  getHello(): string {
-    const apiKey = this.config.get<string>('TICKETMASTER_API_KEY');
-    return apiKey ? 'Chave da Ticketmaster carregada!' : 'Chave NÃO encontrada';
+  async getHello(): Promise<string> {
+    const response = await this.client.searchEvents('Lagum');
+    const events = response._embedded?.events ?? [];
+    return events.map((event) => event.name).join(' | ');
   }
 }

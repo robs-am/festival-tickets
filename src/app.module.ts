@@ -1,4 +1,5 @@
 import { ConfigModule } from '@nestjs/config';
+import { TicketmasterModule } from './ticketmaster/ticketmaster.module.js';
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
@@ -18,6 +19,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECCRET',
       serviceId: 'festival-tickets',
     }),
+    TicketmasterModule,
   ],
   controllers: [AppController],
   providers: [AppService],
